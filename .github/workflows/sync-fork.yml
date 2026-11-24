@@ -2,7 +2,7 @@ name: Sync Fork
 
 on:
   schedule:
-    - cron: '0 3 * * *' # Runs daily at 03:00 UTC
+    - cron: '0 * * * *' # Runs hourly
   workflow_dispatch: # Allows you to manually trigger it via the Actions tab
 
 permissions:
