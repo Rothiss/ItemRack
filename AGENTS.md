@@ -8,7 +8,7 @@ ItemRack — a World of Warcraft **vanilla 1.12.1** (2004 client) gear/trinket-s
 - `ItemRack.lua` — essentially all core logic (~5k lines): the `Rack` object and the swap queue.
 - `README.md` — brief fork-facing intro/features; `readme.txt` is Gello's original full manual.
 - `ItemRackFu/` — optional FuBar plugin; not loaded unless moved into the Addons root.
-- `.github/workflows/rothiss-sync.yml` — auto-merges upstream `McPewPew/ItemRack` (`master`) into this fork hourly; local edits to shared files can conflict on the next sync.
+- `.github/workflows/rothiss-sync.yml` — rebases this fork onto upstream `McPewPew/ItemRack` (`master`) into this fork hourly; local edits to shared files can conflict on the next sync.
 
 ## Editing gotchas
 
@@ -26,3 +26,12 @@ ItemRack — a World of Warcraft **vanilla 1.12.1** (2004 client) gear/trinket-s
 `PickupInventoryItem(16)` + `PickupInventoryItem(17)` is a **swap**, not a move. Moving a weapon out of main/off while a compatible weapon sits in a bag makes the client ghost-lock the just-bagged item (`AnyLocked()` stays true, item grayed-out) — only a re-log clears it.
 
 `Rack.EquipSet` special-cases "main-hand weapon → off-hand, actual off-hand equipped, new main-hand from a bag": it routes the old weapon through `BAGTOINV` (chained via the client's "place previous item where the cursor originated" behavior) and flags it `deferredBAGTOINV` to run in a second BAGTOINV pass after the first settles. Preserve this when editing swap logic.
+
+## Git policy
+
+Personal-use fork — no upstream pull requests. Never run `git commit`, `git push`,
+`git pull`, `git merge`, or `git rebase`; only read-only commands (`git diff`,
+`git status`, `git log`, `git show`). Upstream sync is handled by the CI
+`rothiss-sync.yml` (rebase + Discord alert on conflict); leave committing/pushing
+to the maintainer.
+
